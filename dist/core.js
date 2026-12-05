@@ -6,6 +6,7 @@ export const SPECIES = {
   hyena: {name:'Hiena',speed:9.5,food:0,size:.8,danger:true},
   crocodile: {name:'Crocodilo',speed:5,food:0,size:1,danger:true}
 };
+const ANIMAL_SPEED_MULTIPLIER=1.15;
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
@@ -66,7 +67,7 @@ export class SavannaGame {
           if(d<2.8+spec.size&&p.hurt<=0){p.food=Math.max(0,p.food-14);p.energy=Math.max(0,p.energy-24);p.hurt=4;const pushX=(p.x-a.x)/(d||1),pushZ=(p.z-a.z)/(d||1);p.x+=pushX*4;p.z+=pushZ*4;this.say('Cuidado! Esse animal sabe se defender.',4);this.events.push('hurt');}
         }else if(a.state==='scared'&&a.timer>0){a.speed=9;}else{this.wander(a,dt);}
       }
-      if(!a.dead){a.x+=Math.sin(a.yaw)*a.speed*dt;a.z-=Math.cos(a.yaw)*a.speed*dt;const r=Math.hypot(a.x,a.z);if(r>173){a.yaw=Math.atan2(-a.x,a.z);a.x*=172/r;a.z*=172/r;}}
+      if(!a.dead){a.speed*=ANIMAL_SPEED_MULTIPLIER;a.x+=Math.sin(a.yaw)*a.speed*dt;a.z-=Math.cos(a.yaw)*a.speed*dt;const r=Math.hypot(a.x,a.z);if(r>173){a.yaw=Math.atan2(-a.x,a.z);a.x*=172/r;a.z*=172/r;}}
     }
     if(p.food<=0){this.phase='dead';p.speed=0;this.events.push('death');}
   }
