@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1a211b">
+  <meta name="description" content="Seja um leão solitário. Explore a savana, espreite suas presas e sobreviva em um jogo 3D para computador.">
+  <title>Savana — Vida de Leão</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Savana em três dimensões, vista por trás do leão"></canvas>
+  <div class="vignette"></div>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Savana — início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 7 6 3 15l4 10 9 5 9-5 4-10-4-9Z"/><path d="m10 13 3 1m6 0 3-1m-9 6 3 3 3-3m-3 3v3"/></svg><span>SAVANA<small>VIDA DE LEÃO</small></span></a>
+    <div class="top-right"><span class="place">SAVANA AFRICANA</span><button id="sound" class="icon-btn" aria-label="Ativar sons da savana" title="Ativar sons">♪<span id="sound-label">SOM DESLIGADO</span></button><button id="pause" class="icon-btn hidden" aria-label="Pausar jogo" title="Pausar (Esc)">Ⅱ</button></div>
+  </header>
+  <main id="intro" class="intro">
+    <div class="intro-copy">
+      <div class="eyebrow"><span></span> UMA VIDA. SEUS INSTINTOS.</div>
+      <h1>Nasça livre.<br>Viva <em>selvagem.</em></h1>
+      <p>O sol nasce. A fome desperta.<br>Encontre seu caminho como um leão solitário<br class="desktop-break"> no coração da savana africana.</p>
+      <button id="start" class="primary" disabled><span id="start-label">Preparando a savana…</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg></button>
+      <div class="intro-note">SOBREVIVÊNCIA EM 3D <i>·</i> UM JOGADOR</div>
+    </div>
+    <div class="intro-footer"><span><span class="tiny-sun">☀</span> O PRIMEIRO AMANHECER</span><span>Explore. Espreite. Sobreviva.</span><span>FEITO PARA TECLADO</span></div>
+  </main>
+  <section id="hud" class="hidden" aria-label="Informações do jogo">
+    <div class="day-widget"><span id="day-label">DIA 01</span><div id="period">AMANHECER</div><small id="survived">00:00 de sobrevivência</small></div>
+    <div class="compass" aria-hidden="true"><span>O</span><span>NO</span><b id="bearing">N</b><span>NE</span><span>L</span><i></i></div>
+    <div class="vitals"><div class="stat"><div class="stat-title"><span><svg viewBox="0 0 24 24"><path d="M6 17c-3-3-1-8 3-10s9-1 10 3-2 8-6 8l-4 3-3-1Z"/><path d="m9 12 5-2"/></svg> Fome</span><strong id="food-num">90%</strong></div><div class="track"><div id="food-bar"></div></div><small id="food-status">Bem alimentado</small></div><div class="stat"><div class="stat-title"><span><svg viewBox="0 0 24 24"><path d="m14 2-9 12h6l-1 8 9-13h-6Z"/></svg> Energia</span><strong id="energy-num">100%</strong></div><div class="track energy"><div id="energy-bar"></div></div><small id="movement-status">Caminhando</small></div></div>
+    <div class="objective"><span class="objective-mark">◇</span><div><small>SEU INSTINTO</small><p id="objective-text">Aproxime-se de uma gazela sem ser visto.</p></div></div>
+    <div id="target" class="target hidden"><span id="target-name">Gazela</span><div><span id="target-distance">12 m</span><i></i><span id="target-state">TRANQUILA</span></div></div>
+    <div class="reticle"><i></i><i></i></div>
+    <div id="prompt" class="prompt hidden"><kbd>E</kbd><span>Comer e recuperar a fome</span></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div class="controls"><span><kbd>W A S D</kbd> Mover</span><span><kbd>SHIFT</kbd> Correr</span><span><kbd>C</kbd> Espreitar</span><span><kbd>ESPAÇO</kbd> Bote</span><span><kbd>E</kbd> Comer</span><span><kbd>ESC</kbd> Pausa</span></div>
+    <div class="bottom-meta"><span id="hunt-count">0 CAÇADAS</span><span id="cover-status">CAMPO ABERTO</span></div>
+  </section>
+  <section id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <div class="dialog"><div class="eyebrow" id="overlay-kicker">UM MOMENTO NA SAVANA</div><h2 id="overlay-title">Respire.</h2><p id="overlay-text">Sua jornada está pausada.</p><div id="pause-tips"><p><b>W / S</b> Andar para frente / para trás<br><b>A / D</b> Virar à esquerda / à direita<br><b>Shift</b> Correr · <b>C</b> Espreitar<br><b>Espaço</b> Dar o bote · <b>E</b> Comer</p><small>Chegue perto devagar. Corra só na hora certa.<br>O capim alto ajuda você a se esconder.</small></div><button id="resume" class="primary">Continuar a jornada</button><button id="restart" class="secondary">Começar de novo</button></div>
+  </section>
+  <div id="error" class="error hidden" role="alert"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
